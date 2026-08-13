@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdBlocker Pro</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <svg class="shield" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L3 6v6c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V6L12 2z" fill="url(#grad)"/>
+          <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="grad" x1="3" y1="2" x2="21" y2="23" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#818cf8"/>
+              <stop offset="100%" stop-color="#6366f1"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="logo-text">
+          <span class="app-name">AdBlocker Pro</span>
+          <span class="app-sub" id="statusLabel">Aktív</span>
+        </div>
+      </div>
+      <label class="toggle-switch" title="Be/Ki">
+        <input type="checkbox" id="enableToggle" checked>
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <!-- Stats -->
+    <section class="stats" id="statsSection">
+      <div class="stat-card">
+        <span class="stat-number" id="totalCount">–</span>
+        <span class="stat-label">Összes blokkolt</span>
+      </div>
+      <div class="divider-v"></div>
+      <div class="stat-card">
+        <span class="stat-number" id="tabCount">–</span>
+        <span class="stat-label">Ez a lap</span>
+      </div>
+    </section>
+
+    <div class="divider-h"></div>
+
+    <!-- Current site -->
+    <section class="site-section">
+      <div class="site-row">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+        <span class="site-domain" id="siteDomain">betöltés...</span>
+      </div>
+      <button class="whitelist-btn" id="whitelistBtn">
+        <span id="whitelistBtnText">Whitelist hozzáadása</span>
+      </button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span class="footer-note" id="footerNote">90 forrás blokkolva</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

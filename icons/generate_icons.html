@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <title>Icon Generator – AdBlocker Pro</title>
+  <style>
+    body { font-family: sans-serif; padding: 24px; background: #13131f; color: #e2e2f0; }
+    h2 { margin-bottom: 16px; color: #a5b4fc; }
+    .row { display: flex; gap: 24px; align-items: flex-end; margin-bottom: 20px; }
+    canvas { border-radius: 8px; display: block; }
+    button {
+      margin-top: 8px; padding: 6px 14px; background: #6366f1;
+      color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px;
+    }
+    button:hover { background: #818cf8; }
+    p { color: #6b7280; font-size: 13px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <h2>AdBlocker Pro – Ikon generátor</h2>
+  <div class="row" id="canvasRow"></div>
+  <p>Kattints a "Letöltés" gombra minden mérethez, majd mentsd el az ikonokat az <code>icons/</code> mappába<br>
+  a megfelelő névvel: <code>icon16.png</code>, <code>icon48.png</code>, <code>icon128.png</code></p>
+
+  <script>
+    const sizes = [16, 48, 128];
+
+    function drawShield(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const s = size;
+
+      // Background gradient
+      const bg = ctx.createLinearGradient(0, 0, s, s);
+      bg.addColorStop(0, '#1e1e38');
+      bg.addColorStop(1, '#13131f');
+      ctx.fillStyle = bg;
+      ctx.roundRect(0, 0, s, s, s * 0.18);
+      ctx.fill();
+
+      // Shield path (scaled)
+      const p = s * 0.08;  // padding
+      ctx.beginPath();
+      const cx = s / 2;
+      const top = p;
+      const bot = s - p * 0.5;
+      const w = s - p * 2;
+
+      // Shield shape
+      ctx.moveTo(cx, top);
+      ctx.lineTo(cx + w / 2, top + s * 0.15);
+      ctx.lineTo(cx + w / 2, top + s * 0.42);
+      ctx.quadraticCurveTo(cx + w / 2, bot, cx, bot);
+      ctx.quadraticCurveTo(cx - w / 2, bot, cx - w / 2, top + s * 0.42);
+      ctx.lineTo(cx - w / 2, top + s * 0.15);
+      ctx.closePath();
+
+      const shieldGrad = ctx.createLinearGradient(p, top, s - p, bot);
+      shieldGrad.addColorStop(0, '#818cf8');
+      shieldGrad.addColorStop(1, '#6366f1');
+      ctx.fillStyle = shieldGrad;
+      ctx.fill();
+
+      // Checkmark
+      if (size >= 32) {
+        ctx.beginPath();
+        ctx.strokeStyle = 'white';
+        ctx.lineWidth = s * 0.09;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        const ck = s * 0.18;
+        ctx.moveTo(cx - ck * 0.7, cx + ck * 0.05);
+        ctx.lineTo(cx - ck * 0.1, cx + ck * 0.7);
+        ctx.lineTo(cx + ck * 0.8, cx - ck * 0.5);
+        ctx.stroke();
+      } else {
+        // Small: just a dot
+        ctx.beginPath();
+        ctx.fillStyle = 'white';
+        ctx.arc(cx, cx + s * 0.05, s * 0.12, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      return canvas;
+    }
+
+    const row = document.getElementById('canvasRow');
+    sizes.forEach(size => {
+      const canvas = drawShield(size);
+      const wrap = document.createElement('div');
+      wrap.style.textAlign = 'center';
+      const label = document.createElement('div');
+      label.textContent = `${size}×${size}`;
+      label.style.marginBottom = '6px';
+      label.style.fontSize = '12px';
+      label.style.color = '#6b7280';
+      const btn = document.createElement('button');
+      btn.textContent = 'Letöltés';
+      btn.onclick = () => {
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = `icon${size}.png`;
+        a.click();
+      };
+      wrap.appendChild(label);
+      wrap.appendChild(canvas);
+      wrap.appendChild(btn);
+      row.appendChild(wrap);
+    });
+  </script>
+</body>
+</html>
